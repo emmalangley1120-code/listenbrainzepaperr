@@ -13,7 +13,7 @@ def fetch_cover_image(artist, title, album, release_mbid):
     if release_mbid:
         try:
             r = requests.get(
-                f"https://coverartarchive.org{release_mbid}/front-250",
+                "https://" + "coverartarchive.org/release/" + release_mbid + "/front-250",
                 headers=HEADERS,
                 timeout=8,
             )
@@ -26,7 +26,7 @@ def fetch_cover_image(artist, title, album, release_mbid):
     try:
         query = f"{artist} {album or title}".strip()
         r = requests.get(
-            "https://apple.com",
+            "https://" + "https://apple.com",
             params={"term": query, "entity": "song", "limit": 1},
             timeout=8,
         )
@@ -63,7 +63,7 @@ class handler(BaseHTTPRequestHandler):
 
         if user:
             try:
-                url = f"https://listenbrainz.org{user}/playing-now"
+                url = "https://" + "api.listenbrainz.org/1/user/" + user + "/playing-now"
                 resp = requests.get(url, headers=HEADERS, timeout=10)
                 if resp.status_code == 200:
                     listens = resp.json().get("payload", {}).get("listens", [])
