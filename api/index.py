@@ -26,7 +26,7 @@ def fetch_cover_image(artist, title, album, release_mbid):
     try:
         query = f"{artist} {album or title}".strip()
         r = requests.get(
-            "https://" + "https://apple.com",
+            "https://apple.com",
             params={"term": query, "entity": "song", "limit": 1},
             timeout=8,
         )
